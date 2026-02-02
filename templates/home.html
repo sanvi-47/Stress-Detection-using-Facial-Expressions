@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stress Emotion Detection - Home</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light py-3 fixed-top" style="background-color: darkblue;">
+        <div class="container-fluid content-wrapper" >
+           
+           <a class="navbar-brand fw-bold navbar-title" href="{{ url_for('home') }}" style="color:white">Stress Detector</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item me-2">
+                        <a class="btn button " href="{{ url_for('login') }}">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn button" href="{{ url_for('register') }}">Register</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn button primary" href="{{ url_for('contact') }}">Contact-Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+ <!-- <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{{ url_for('home') }}">Stress Detector</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavStatic" aria-controls="navbarNavStatic" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavStatic">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+      
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('login') }}">Login</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('register') }}">Register</a>
+        </li>
+          <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="{{ url_for('contact') }}">Contact-us</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav> -->
+
+
+    <div id="main-content-wrapper">
+        <!-- Hero Section -->
+        <section class="hero-section py-5">
+            <div class="container-fluid">
+                <div class="content-wrapper">
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            <ul class="flash-messages">
+                                {% for category, message in messages %}
+                                    <li class="flash-message {{ category }}">{{ message }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    {% endwith %}
+                    <div class="row align-items-center justify-content-center">
+    <!-- Text Content -->
+    <div class="col-md-7 col-lg-5 hero-content text-md-start text-center mb-4 mb-md-0">
+        <h1 class="hero-headline">Welcome to Stress Emotion Detection System</h1>
+        <p class="hero-subheading text-justify">
+            An AI-powered tool that analyzes facial expressions to assist medical professionals in identifying 
+            stress-related emotional patterns, which in prolonged cases may resemble early autism-like behavioral responses.
+        </p>
+      
+    </div>
+
+    <div class="col-md-5 col-lg-7">
+        <div class="ratio ratio-16x9 shadow rounded">
+            <video autoplay muted loop playsinline preload="auto">
+                <source src="{{ url_for('static', filename='8739-360.mp4') }}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+</div>
+
+
+</div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Stress–Autism Connection Section -->
+        <section class="stress-autism-section py-5" style="background-color:#f6f9f8;">
+          <div class="container-fluid">
+            <div class="content-wrapper text-center" >
+              <h2 class="section-title mb-4" style="color:darkblue;font-style:italic;">Understanding the Link Between Stress and Autism</h2>
+              <p class="lead px-3 text-justify" >
+                Continuous exposure to high stress, especially during early developmental stages, can disrupt emotional regulation and neural pathways related to social and behavioral processing. Studies suggest that prolonged or unaddressed stress may heighten
+                <strong>autism-like characteristics</strong> or exacerbate sensory sensitivities in vulnerable individuals.
+              </p>
+              <p class="px-3">
+                Our AI-based Stress Emotion Detection system helps in identifying these early emotional stress markers — enabling preventive care and timely interventions that may reduce the risk of <strong>stress-induced autism spectrum tendencies</strong>.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works-section py-5">
+            <div class="container-fluid">
+                <div class="content-wrapper">
+                    <h2 class="section-title text-center mb-5" style="color:darkblue;font-style: italic;">How It Works ?</h2>
+                    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+                       <div class="col">
+    <div class="step-card text-center">
+        <img src="{{ url_for('static', filename='f1.jpg') }}" 
+             alt="Step 1 Image"
+             class="step-img mb-3">
+        <div class="step-icon">1</div>
+        <h3 class="step-title">Capture Expressions</h3>
+        <p class="step-description">Securely record facial expressions via webcam or upload video files.</p>
+    </div>
+</div>
+
+                        <div class="col">
+                          <div class="step-card text-center">
+                              <img src="{{ url_for('static', filename='f2.avif') }}" 
+                                alt="Step 1 Image"
+                                class="step-img mb-3">
+                                <div class="step-icon">2</div>
+                                <h3 class="step-title">AI Analysis</h3>
+                                <p class="step-description">Our advanced AI model analyzes each frame to detect a spectrum of emotions.</p>
+                            </div>
+                        </div>
+                          <div class="col">
+                         <div class="step-card text-center">
+                              <img src="{{ url_for('static', filename='f3.webp') }}" 
+                                alt="Step 1 Image"
+                                class="step-img mb-3">
+                                <div class="step-icon">3</div>
+                                <h3 class="step-title">Pattern Identification</h3>
+                                <p class="step-description">Identifies unique emotional fluctuation patterns indicative of stress spectrum disorder.</p>
+                            </div>
+                        </div>
+                        <div class="col">
+                           <div class="step-card text-center">
+                              <img src="{{ url_for('static', filename='R.jpeg') }}" 
+                                alt="Step 1 Image"
+                                class="step-img mb-3">
+                                <div class="step-icon">4</div>
+                                <h3 class="step-title">Detailed Reports</h3>
+                                <p class="step-description">Generates comprehensive reports with video proof and emotion sequences for review.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section class="why-choose-us-section py-5">
+            <div class="container-fluid">
+                <div class="content-wrapper">
+                    <h2 class="section-title text-center mb-5">Why Choose Us?</h2>
+                    <div class="row row-cols-1 row-cols-md-1 row-cols-lg-3 g-4">
+                        <div class="col">
+                            <div class="feature-card">
+                                <div class="feature-icon">&#10003;</div>
+                                <h3 class="feature-title">Accuracy & Reliability</h3>
+                                <p class="feature-description">Leveraging state-of-the-art machine learning models for precise emotion detection.</p>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="feature-card">
+                                <div class="feature-icon">&#128100;</div>
+                                <h3 class="feature-title">Doctor-Centric Design</h3>
+                                <p class="feature-description">Built with medical professionals in mind, providing actionable insights and evidence.</p>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="feature-card">
+                                <div class="feature-icon">&#128274;</div>
+                                <h3 class="feature-title">Data Privacy</h3>
+                                <p class="feature-description">Ensuring patient data is handled with the highest standards of security and privacy.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer py-4">
+            <div class="container-fluid">
+                <div class="content-wrapper text-center">
+                    <p class="mb-1">&copy; 2025 Stress Emotion Detection System. All rights reserved.</p>
+                    <p class="mb-0">Contact: <a href="mailto:info@stressdetec.com">info@stressdetec.com</a></p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

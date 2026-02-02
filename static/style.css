@@ -1,0 +1,713 @@
+/* Universal Box-Sizing */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%; /* Ensure html takes full height */
+    position: relative; /* Make html a positioning context */
+}
+
+html, body {
+    margin: 0; /* Simpler reset */
+    padding: 0; /* Simpler reset */
+    overflow-x: hidden; /* Prevent horizontal scroll for animations */
+}
+
+/* General Body and Container Styles */
+body {
+    font-family: 'Poppins', sans-serif; /* Apply Poppins font */
+    background: #f8fcfd; /* Very light, clean background */
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; 
+    line-height: 1.6;
+    background-image: radial-gradient(circle at top left, rgba(224, 242, 247, 0.4) 0%, transparent 50%),
+                      radial-gradient(circle at bottom right, rgba(187, 222, 251, 0.4) 0%, transparent 50%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    padding-top: 150px; /* Increased global top padding significantly to clear fixed navbar */
+}
+
+/* New: Wrapper for main content to control overall positioning */
+#main-content-wrapper {
+    position: relative;
+    top: auto; /* Revert top to auto */
+    margin-top: 0; /* Remove margin-top; spacing now handled by body padding */
+    flex-grow: 1; /* Allow it to take available space */
+}
+
+/* New: Content Wrapper to constrain width */
+.content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px; /* Add some padding for smaller screens */
+}
+
+.container {
+    background-color: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 900px;
+    width: 90%;
+    margin: 40px auto;
+    box-sizing: border-box;
+}
+.index-container {
+     background-color: rgba(255, 255, 255); /* white with opacity */
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 900px;
+    width: 90%;
+    margin: 40px auto;
+    box-sizing: border-box;
+        
+    opacity: 0.8; /* makes EVERYTHING inside transparent */
+}
+
+h1 {
+    color: #00796b; /* Medical teal */
+    margin-bottom: 25px;
+    font-size: 2.5em;
+    font-weight: 700;
+}
+
+/* Form Elements */
+.input-group, .form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label, .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #555;
+}
+
+.input-group input[type="text"],
+.input-group input[type="file"],
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"] {
+    width: calc(100% - 22px); /* Account for padding and border */
+    padding: 12px;
+    border: 1px solid #cce7e4;
+    border-radius: 8px;
+    font-size: 1em;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-group input[type="text"]:focus,
+.input-group input[type="file"]:focus,
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group input[type="password"]:focus {
+    border-color: #00796b;
+    box-shadow: 0 0 0 3px rgba(0, 121, 107, 0.2);
+    outline: none;
+}
+
+/* Buttons */
+.button,
+.btn.button {
+    background-color: white; /* Medical teal */
+    color: darkblue;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    margin: 10px 5px;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 121, 107, 0.2);
+}
+
+.button:hover,
+.btn.button:hover {
+    background-color: lightblue; /* Darker teal on hover */
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(34, 132, 177, 0.3);
+}
+
+/* Specific Button Colors */
+.button.secondary,
+.btn.button.secondary {
+    background-color: #607d8b; /* Blue-grey */
+    box-shadow: 0 4px 10px rgba(96, 125, 139, 0.2);
+}
+
+.button.secondary:hover,
+.btn.button.secondary:hover {
+    background-color: #455a64;
+    box-shadow: 0 6px 15px rgba(96, 125, 139, 0.3);
+}
+
+.button.danger {
+    background-color: #d32f2f; /* Red for destructive actions */
+    box-shadow: 0 4px 10px rgba(211, 47, 47, 0.2);
+}
+
+.button.danger:hover {
+    background-color: #b71c1c;
+    box-shadow: 0 6px 15px rgba(211, 47, 47, 0.3);
+}
+
+/* Webcam and Canvas Styles (from index.html specific styles, but moved here for organization) */
+.video-container {
+    position: relative;
+    width: 100%;
+    max-width: 640px; /* Adjust as needed */
+    margin: 20px auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+#webcamFeed {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px; /* Ensure consistency */
+}
+
+#overlayCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10; /* Ensure canvas is above video */
+}
+
+/* Results Section */
+.results-section {
+    background-color: #f0fdfc; /* Light teal background for results */
+    border: 1px solid #cce7e4;
+    border-radius: 10px;
+    padding: 25px;
+    margin-top: 30px;
+    text-align: left;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.results-section h2 {
+    color: #00796b;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+    border-bottom: 2px solid #e0f2f7;
+    padding-bottom: 10px;
+}
+
+.results-section p {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+}
+
+.results-section p strong {
+    color: #004d40;
+}
+
+/* Flask Flash Messages - Ensure visibility with new layout */
+.flash-messages {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+.flash-message {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    opacity: 0.95;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.flash-message.error {
+    background-color: #ffebee;
+    color: #d32f2f;
+    border: 1px solid #ef9a9a;
+}
+
+.flash-message.success {
+    background-color: #e8f5e9;
+    color: #332e7d;
+    border: 1px solid #a5d6a7;
+}
+
+/* Home Page Specifics - New and Refined */
+.hero-section {
+    background-color: #ffffff; /* Ensure full-width background */
+    margin-top: 0; /* No external margin here, managed by #main-content-wrapper */
+    padding: 50px 0 80px 0; /* Adjusted vertical padding, horizontal handled by content-wrapper */
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    margin-bottom: 50px;
+    overflow: hidden;
+    position: relative; /* Ensure z-index works if needed */
+    border: none !important; /* Ensure no debug border remains */
+}
+
+.hero-content {
+    text-align: left;
+    padding-right: 10px;
+    padding-left: 0px;
+}
+
+.hero-headline {
+    color: darkblue;
+    font-size: 3.8em;
+    font-style: italic;
+    font-weight: 700;
+    margin-top: 0; /* Ensure no internal margin pushes it up */
+    margin-bottom: 25px; 
+    line-height: 1.2em; /* Explicit line-height */
+    vertical-align: top; /* Ensure alignment */
+    border: none !important; /* Ensure no debug border remains */
+}
+
+.hero-subheading {
+    font-size: 1.4em;
+    color: #555;
+    margin-bottom: 50px;
+    text-align: justify;
+}
+
+.hero-image-placeholder {
+    min-height: 380px;
+    /* Removed background-color and image properties as an <img> tag is now used */
+    /* background-color: #e0f7fa; */
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* font-size: 1.6em; */
+    /* color: #00796b; */
+    /* font-weight: 600; */
+    /* Removed box-shadow related to placeholder background */
+    /* box-shadow: inset 0 0 18px rgba(0, 121, 107, 0.15); */
+    /* background-image: url('https://via.placeholder.com/600x400/e0f7fa/00796b?text=Medical+AI+Illustration'); */
+    /* background-size: cover; */
+    /* background-position: center; */
+}
+
+.button-group {
+    margin-top: 30px;
+}
+
+.hero-section .button,
+.hero-section .btn.button {
+    padding: 18px 40px;
+    font-size: 1.3em;
+    margin: 10px;
+    min-width: 180px;
+    border-radius: 10px;
+}
+
+.hero-section .button.secondary,
+.hero-section .btn.button.secondary {
+    background-color: #607d8b;
+}
+
+.hero-section .button.secondary:hover,
+.hero-section .btn.button.secondary:hover {
+    background-color: #455a64;
+}
+
+/* How It Works Section */
+.how-it-works-section, .why-choose-us-section {
+    background-color: #ffffff; /* Ensure full-width background */
+    padding: 70px 0;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.section-title {
+    color: darkblue;
+    font-size: 3.2em;
+    font-weight: 700;
+    margin-bottom: 50px;
+    text-align: justify;
+    font-style: italic;
+}
+
+/* Step Card */
+
+.step-img {
+    width: 200px;      /* adjust size */
+    height: 200px;     /* square image */
+    object-fit: cover; /* prevents stretching */
+    border-radius: 20%; /* optional: makes image circular */
+}
+
+
+.step-card, .feature-card {
+    background-color: #f0fdfc;
+    border: 1px solid #cce7e4;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 30px; /* Add margin-bottom for spacing between cards in responsive layout */
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.step-card:hover, .feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.step-icon, .feature-icon {
+    font-size: 3.5em;
+    color: darkblue;
+    margin-bottom: 25px;
+}
+
+.step-title, .feature-title {
+    font-size: 1.8em;
+    font-weight: 600;
+    color: darkblue;
+    margin-bottom: 18px;
+}
+.feature-subtitle{
+      color: darkblue;
+      text-wrap: no-wrap;
+}
+
+.step-description, .feature-description {
+    font-size: 1.1em;
+    color: #666;
+        text-align: center;
+}
+
+/* Footer Styles */
+.footer {
+    background-color: darkblue; /* Dark teal footer */
+    color: white;
+    padding: 40px 0;
+    text-align: center;
+    font-size: 1em;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    margin-top: auto;
+}
+
+.footer p {
+    margin: 0;
+}
+
+.footer a {
+    color: #80cbc4;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+/* Login/Register Page Specifics */
+.login-container,
+.register-container {
+    background-color: rgba(255, 255, 255, 0.85); /* semi-transparent overlay */
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+}
+.register-container{
+    background-color: rgba(145, 131, 131, 0.4); /* Semi-transparent white */
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    margin-left: 100px;
+}
+
+
+.login-container {
+    background-color: rgba(145, 131, 131, 0.7); /* Semi-transparent white */
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    margin-left: 900px;
+}
+.register-container h1 {
+    color: #00796b;
+    margin-bottom: 35px;
+    font-size: 2.4em;
+    font-weight: 700;
+    margin-left: 800px;
+}
+
+.register-link,
+.login-link {
+    margin-top: 30px;
+    font-size: 1em;
+}
+
+.register-link a,
+.login-link a {
+    color: #060079d3;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.register-link a:hover,
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* Admin Results Page Specifics */
+.admin-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.admin-container h1 {
+    color: #00796b;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+}
+
+.admin-results-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.admin-results-table th,
+.admin-results-table td {
+    border: 1px solid #e0f2f7;
+    padding: 15px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.admin-results-table th {
+    background-color: #e0f2f7;
+    color: #00796b;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+.admin-results-table tbody tr:nth-child(even) {
+    background-color: #f5fcfd;
+}
+
+.admin-results-table tbody tr:hover {
+    background-color: #e0f7fa;
+}
+
+.admin-results-table .status-autism {
+    color: #d32f2f;
+    font-weight: bold;
+    background-color: #ffebee;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.admin-results-table .status-not-autism {
+    color: #2e7d32;
+    font-weight: bold;
+    background-color: #e8f5e9;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.admin-results-table a {
+    color: #00796b;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.admin-results-table a:hover {
+    text-decoration: underline;
+}
+
+.no-results {
+    margin-top: 30px;
+    font-size: 1.2em;
+    color: #777;
+}
+
+.back-button-container {
+    margin-top: 40px;
+    text-align: center;
+}
+
+/* Modal Styles - Centering and Overlay */
+.modal {
+    display: none; /* Hidden by default, JavaScript will change to flex when shown */
+    position: fixed; /* Stay in place */
+    z-index: 1000; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+    align-items: center; /* Center vertically */
+    justify-content: center; /* Center horizontally */
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: auto; /* This will be overridden by flexbox centering, but good to keep as fallback */
+    padding: 30px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 500px; /* Limit width for better appearance */
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    text-align: center; /* Center text inside modal */
+    position: relative; /* Needed for absolute positioning of close button if added */
+}
+
+.modal-content p {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: center; /* Center the buttons within the modal */
+    gap: 15px; /* Space between buttons */
+    margin-top: 20px;
+}
+
+/* Ensure buttons within modal also use the general button styles */
+.modal-buttons .button {
+    padding: 10px 25px;
+    font-size: 1em;
+    min-width: 100px;
+}
+
+.modal-buttons .button.secondary {
+    background-color: #6c757d; /* Bootstrap secondary button color */
+    color: white;
+}
+
+.modal-buttons .button.secondary:hover {
+    background-color: #5a6268;
+}
+
+/* Close button style (if you add one later) */
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    cursor: pointer;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Background Animation for Detection Page */
+.detection-page {
+    background-image:url("igh.jpg"); /* Lighter blue for dynamic page */
+    animation: subtleMove 10s infinite alternate ease-in-out;
+    height: 100%;
+}
+
+@keyframes subtleMove {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+}
+
+/* Header and Navigation Buttons */
+.header-buttons {
+    margin-bottom: 25px;
+}
+
+.header-buttons .button {
+    padding: 8px 18px;
+    font-size: 0.95em;
+    margin: 5px;
+    background-color: lightblue;
+    box-shadow: none;
+}
+
+.header-buttons .button:hover {
+    background-color: blue;
+    transform: translateY(-1px);
+    box-shadow: none;
+    color: white;
+}
+.navbar-title {
+    font-family: 'Roboto Slab', serif;
+    font-weight: 700;
+     font-style: italic;   
+    font-size: 3rem;  /* Very prominent */
+    color: white;
+}
+.gallery-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.gallery-card img {
+    width: 100%;
+    display: block;
+    transition: transform 0.3s;
+}
+.gallery-card:hover img {
+    transform: scale(1.1);
+}
+.gallery-card:hover {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* Sections */
+.section-title {
+    font-weight: 600;
+    margin-bottom: 40px;
+}
+.hover-white
+{
+    color:white
+}

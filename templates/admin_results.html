@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Results - Stress Emotion Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- No inline styles needed here, as style.css handles them -->
+</head>
+<body class="detection-page"> <!-- Using detection-page for background animation -->
+    <div class="admin-container">
+        <h1>All Analysis Results</h1>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul class="flash-messages">
+                    {% for category, message in messages %}
+                        <li class="flash-message {{ category }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        {% if results %}
+        <table class="admin-results-table">
+            <thead>
+                <tr>
+                    <th>Patient Name</th>
+                    <th>Date & Time</th>
+                    <th>Status</th>
+                    <th>Stress Percentage</th> <!-- New Column -->
+                    <th>Stress Level</th> <!-- New Column -->
+                    <th>Emotion Counts</th>
+                    <th>Video Proof</th>
+                    <th>Notify</th> <!-- New Column Header -->
+                </tr>
+            </thead>
+            <tbody>
+                {% for result in results %}
+                <tr>
+                    <td>{{ result['Patient Name'] }}</td>
+                    <td>{{ result['Date & Time'] }}</td>
+                    <td>
+                        {% if result['Detected Status'] == 'Stress Suspected' %}
+                            <span class="status-autism">{{ result['Detected Status'] }}</span>
+                        {% else %}
+                            <span class="status-not-autism">{{ result['Detected Status'] }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ result['Stress Percentage'] }}%</td> <!-- New Cell -->
+                    <td>
+                        {% if result['Stress Level Status'] == 'High Stress' %}
+                            <span class="stress-level-high">{{ result['Stress Level Status'] }}</span>
+                        {% elif result['Stress Level Status'] == 'Normal Stress' %}
+                            <span class="stress-level-normal">{{ result['Stress Level Status'] }}</span>
+                        {% else %}
+                            <span class="stress-level-no-stress">{{ result['Stress Level Status'] }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ result['Formatted Emotion Sequence'] }}</td>
+                    <td>
+                        {% if result['video_proof_filename'] and result['video_proof_filename'] != 'N/A' %}
+                            <a href="{{ url_for('serve_video', filename=result['video_proof_filename']) }}" target="_blank">View Video</a>
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+                    <td>
+                        <button class="button notify-button" data-patient-name="{{ result['Patient Name'] }}">Notify User</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="no-results">No analysis results found yet.</p>
+        {% endif %}
+
+        <div class="back-button-container">
+            <a href="{{ url_for('index') }}" class="button secondary">Back to Detection Page</a>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="customConfirmModal" class="modal">
+        <div class="modal-content">
+            <p id="confirmMessage"></p>
+            <div class="modal-buttons">
+                <button id="confirmOkBtn" class="button">OK</button>
+                <button id="confirmCancelBtn" class="button secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Alert Modal -->
+    <div id="customAlertDialog" class="modal">
+        <div class="modal-content">
+            <p id="alertMessage"></p>
+            <div class="modal-buttons">
+                <button id="alertOkBtn" class="button">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const notifyButtons = document.querySelectorAll('.notify-button');
+            const customConfirmModal = document.getElementById('customConfirmModal');
+            const confirmMessage = document.getElementById('confirmMessage');
+            const confirmOkBtn = document.getElementById('confirmOkBtn');
+            const confirmCancelBtn = document.getElementById('confirmCancelBtn');
+
+            // New: Alert Modal elements
+            const customAlertDialog = document.getElementById('customAlertDialog');
+            const alertMessage = document.getElementById('alertMessage');
+            const alertOkBtn = document.getElementById('alertOkBtn');
+
+            let currentPatientName = '';
+
+            // Function to show the custom alert dialog
+            function showAlert(message) {
+                alertMessage.textContent = message;
+                customAlertDialog.style.display = 'flex';
+            }
+
+            // Display Flask flashed messages using the custom alert modal
+            const flashedMessages = JSON.parse('{{ get_flashed_messages(with_categories=true) | tojson | safe }}');
+            flashedMessages.forEach(function(item) {
+                const category = item[0];
+                const message = item[1];
+                if (message && message.trim() !== '') { // Ensure message is not empty or just whitespace
+                    showAlert(message);
+                }
+            });
+
+            notifyButtons.forEach(button => {
+                button.addEventListener('click', async function() {
+                    currentPatientName = this.dataset.patientName;
+                    if (!currentPatientName) {
+                        showAlert('Error: Patient name not found.');
+                        return;
+                    }
+
+                    // Show custom confirmation modal
+                    confirmMessage.textContent = `Are you sure you want to notify ${currentPatientName}?`;
+                    customConfirmModal.style.display = 'flex';
+                });
+            });
+
+            confirmOkBtn.addEventListener('click', async function() {
+                customConfirmModal.style.display = 'none';
+                try {
+                    const response = await fetch(`/notify_user/${currentPatientName}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        showAlert(`Success: ${data.message}`);
+                    } else {
+                        showAlert(`Error: ${data.error || 'Something went wrong.'}`);
+                    }
+                } catch (error) {
+                    console.error('Network error:', error);
+                    showAlert('Network error. Please try again.');
+                }
+            });
+
+            confirmCancelBtn.addEventListener('click', function() {
+                customConfirmModal.style.display = 'none';
+            });
+
+            // New: Handle OK button click on custom alert dialog
+            alertOkBtn.addEventListener('click', function() {
+                customAlertDialog.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
