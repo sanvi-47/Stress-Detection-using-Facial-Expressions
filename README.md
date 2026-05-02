@@ -1,4 +1,4 @@
-# Autism Emotion Detection Full-Stack Web Application
+# Stress Detection using Facial Expressions Full-Stack Web Application
 
 This project provides a full-stack web application to detect and analyze facial emotions and predict autism likelihood. It offers a comprehensive system for assisting medical professionals by providing objective data and visual evidence.
 
